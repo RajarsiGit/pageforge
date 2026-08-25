@@ -92,9 +92,10 @@ rather than relying on `init-db` / `create_all()`.
 
 ## Deploying to Vercel
 
-`api/index.py` exposes the Flask app as a WSGI function, and `vercel.json`
-rewrites all requests to it (including `/static/*`, which Flask serves
-itself).
+This project uses Vercel's native Flask framework preset, which auto-detects
+`wsgi.py` at the project root as the WSGI entrypoint — no `vercel.json` or
+`api/` folder needed. (Don't add either: a custom rewrite/entrypoint fights
+with the framework preset's own internal routing and breaks the deploy.)
 
 1. In the Vercel project settings, set environment variables:
    - `SECRET_KEY` — required; the app refuses to boot without it in production.
@@ -104,9 +105,10 @@ itself).
      disappear unpredictably. Fine for a quick demo, not for real data.
 2. Deploy: `vercel` (preview) or `vercel --prod` (production).
 
-`api/index.py` calls `db.create_all()` on cold start so tables exist without
-a separate migration step — acceptable for this starter, but move to
-`Flask-Migrate` once the schema needs to evolve without data loss.
+`wsgi.py` calls `db.create_all()` on cold start (when the `VERCEL` env var
+is set) so tables exist without a separate migration step — acceptable for
+this starter, but move to `Flask-Migrate` once the schema needs to evolve
+without data loss.
 
 ## Adding a new page
 
