@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Welcome to your Flask app</h1>
+    <p>A clean, server-rendered starting point — routes, templates, static assets, and forms already wired up.</p>
+    <a class="btn" href="{{ url_for('main.about') }}">Learn more</a>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h2>Blueprints</h2>
+        <p>Routes are organized under an <code>app/main</code> blueprint so the app scales cleanly as it grows.</p>
+    </div>
+    <div class="feature-card">
+        <h2>Config per environment</h2>
+        <p>Development, testing, and production configs are separated in <code>config.py</code>.</p>
+    </div>
+    <div class="feature-card">
+        <h2>Forms &amp; flash messages</h2>
+        <p>The contact page shows server-side validation with flash messaging, no JS framework required.</p>
+    </div>
+</section>
+{% endblock %}
