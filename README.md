@@ -90,6 +90,24 @@ gunicorn -w 4 -b 0.0.0.0:8000 wsgi:app
 For schema changes beyond the first deploy, add `Flask-Migrate` (Alembic)
 rather than relying on `init-db` / `create_all()`.
 
+## Deploying to Vercel
+
+`api/index.py` exposes the Flask app as a WSGI function, and `vercel.json`
+rewrites all requests to it (including `/static/*`, which Flask serves
+itself).
+
+1. In the Vercel project settings, set environment variables:
+   - `SECRET_KEY` — required; the app refuses to boot without it in production.
+   - `DATABASE_URL` — a managed Postgres URL (e.g. Vercel Postgres, Neon,
+     Supabase). **Don't skip this**: without it, the app falls back to SQLite
+     under `/tmp`, which is wiped on every cold start, so accounts and posts
+     disappear unpredictably. Fine for a quick demo, not for real data.
+2. Deploy: `vercel` (preview) or `vercel --prod` (production).
+
+`api/index.py` calls `db.create_all()` on cold start so tables exist without
+a separate migration step — acceptable for this starter, but move to
+`Flask-Migrate` once the schema needs to evolve without data loss.
+
 ## Adding a new page
 
 1. Add a route in `app/main/routes.py` (or a new blueprint for a larger feature).
